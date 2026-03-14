@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IARDY — Plano de Negócios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f4f0;
+  --surface:#ffffff;
+  --card:#fafaf8;
+  --border:#e8e5de;
+  --ink:#0f0e0c;
+  --ink2:#5a574f;
+  --ink3:#9b9790;
+  --teal:#0d9488;
+  --teal-l:#e6f7f5;
+  --teal-m:#99ddd9;
+  --gold:#b5813a;
+  --gold-l:#fdf3e3;
+  --red:#c0392b;
+  --green:#16a34a;
+  --syne:'Syne',sans-serif;
+  --body:'Outfit',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --r:12px;
+  --r2:20px;
+  --sh:0 2px 12px rgba(0,0,0,0.06),0 1px 3px rgba(0,0,0,0.04);
+  --sh2:0 8px 32px rgba(0,0,0,0.1),0 2px 8px rgba(0,0,0,0.06);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;min-height:100vh}
+
+/* ─── SIDEBAR NAV ─── */
+#app{display:flex;min-height:100vh}
+
+.sidebar{
+  width:220px;flex-shrink:0;
+  background:var(--ink);
+  display:flex;flex-direction:column;
+  position:fixed;top:0;left:0;height:100vh;
+  z-index:100;overflow-y:auto;
+  transition:transform .3s ease;
+}
+.sidebar-logo{
+  padding:28px 24px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.logo-word{
+  font-family:var(--syne);font-size:28px;font-weight:800;
+  letter-spacing:6px;color:#fff;line-height:1;
+}
+.logo-sub{
+  font-family:var(--mono);font-size:9px;letter-spacing:2px;
+  color:rgba(255,255,255,0.35);text-transform:uppercase;margin-top:4px;
+}
+.nav-section-label{
+  font-family:var(--mono);font-size:9px;letter-spacing:3px;
+  color:rgba(255,255,255,0.25);text-transform:uppercase;
+  padding:20px 24px 8px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 24px;cursor:pointer;
+  font-family:var(--body);font-size:13px;font-weight:500;
+  color:rgba(255,255,255,0.5);
+  border-left:2px solid transparent;
+  transition:all .2s;
+}
+.nav-item:hover{color:#fff;background:rgba(255,255,255,0.05)}
+.nav-item.active{
+  color:#fff;
+  border-left-color:var(--teal);
+  background:rgba(13,148,136,0.1);
+}
+.nav-item .ni-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:currentColor;opacity:.4;flex-shrink:0;
+}
+.nav-item.active .ni-dot{background:var(--teal);opacity:1}
+.sidebar-footer{
+  margin-top:auto;padding:20px 24px;
+  border-top:1px solid rgba(255,255,255,0.08);
+  font-family:var(--mono);font-size:9px;letter-spacing:1px;
+  color:rgba(255,255,255,0.2);
+}
+
+/* ─── MOBILE HEADER ─── */
+.mob-header{
+  display:none;position:fixed;top:0;left:0;right:0;z-index:200;
+  background:var(--ink);height:56px;
+  align-items:center;justify-content:space-between;
+  padding:0 20px;
+}
+.mob-logo{font-family:var(--syne);font-size:22px;font-weight:800;letter-spacing:5px;color:#fff}
+.mob-menu{background:none;border:none;color:#fff;cursor:pointer;font-size:22px;line-height:1;padding:4px}
+.mob-nav{
+  display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+  background:var(--ink);z-index:199;overflow-y:auto;
+  padding:16px 0;
+}
+.mob-nav.open{display:block}
+
+/* ─── MAIN CONTENT ─── */
+.main{
+  margin-left:220px;
+  flex:1;min-width:0;
+}
+
+/* ─── PAGES ─── */
+.page{display:none;animation:fadeIn .3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── SHARED COMPONENTS ─── */
+.page-hero{
+  background:var(--ink);color:#fff;
+  padding:60px 48px 52px;
+  position:relative;overflow:hidden;
+}
+.page-hero::after{
+  content:'';position:absolute;
+  bottom:-1px;left:0;right:0;height:24px;
+  background:var(--bg);
+  clip-path:ellipse(55% 100% at 50% 100%);
+}
+.page-hero .ph-eyebrow{
+  font-family:var(--mono);font-size:10px;letter-spacing:3px;
+  color:var(--teal-m);text-transform:uppercase;margin-bottom:12px;
+}
+.page-hero .ph-title{
+  font-family:var(--syne);font-size:clamp(32px,5vw,56px);
+  font-weight:800;line-height:1.1;margin-bottom:12px;
+}
+.page-hero .ph-title em{color:var(--teal-m);font-style:normal}
+.page-hero .ph-sub{
+  color:rgba(255,255,255,0.55);font-size:15px;max-width:540px;
+}
+
+.page-body{padding:40px 48px 64px}
+
+.section-title{
+  font-family:var(--syne);font-size:22px;font-weight:700;
+  color:var(--ink);margin-bottom:4px;
+}
+.section-sub{font-size:14px;color:var(--ink3);margin-bottom:24px;}
+.divider{height:1px;background:var(--border);margin:40px 0}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:24px;box-shadow:var(--sh)}
+.card:hover{box-shadow:var(--sh2);border-color:var(--teal-m);transition:all .25s}
+
+/* Grid helpers */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+
+/* Tag */
+.tag{
+  display:inline-flex;align-items:center;
+  padding:3px 10px;border-radius:100px;
+  font-family:var(--mono);font-size:10px;letter-spacing:1px;
+  text-transform:uppercase;font-weight:500;
+}
+.tag-teal{background:var(--teal-l);color:var(--teal)}
+.tag-gold{background:var(--gold-l);color:var(--gold)}
+.tag-ink{background:rgba(15,14,12,0.07);color:var(--ink2)}
+.tag-green{background:#dcfce7;color:var(--green)}
+.tag-red{background:#fee2e2;color:var(--red)}
+
+/* Stat */
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:20px 24px;box-shadow:var(--sh)}
+.stat-val{font-family:var(--syne);font-size:36px;font-weight:800;color:var(--ink);line-height:1}
+.stat-val sup{font-size:16px;color:var(--teal)}
+.stat-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);margin-top:6px}
+
+/* Table */
+.t-wrap{overflow-x:auto;border-radius:var(--r2);border:1px solid var(--border);box-shadow:var(--sh)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+thead th{
+  background:var(--ink);color:#fff;padding:12px 16px;
+  text-align:left;font-family:var(--mono);font-size:10px;
+  letter-spacing:2px;text-transform:uppercase;font-weight:500;
+}
+tbody tr{border-bottom:1px solid var(--border);transition:background .15s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--teal-l)}
+tbody td{padding:12px 16px;color:var(--ink2);font-size:13px;vertical-align:top}
+tbody td:first-child{color:var(--ink);font-weight:500}
+
+/* ─── PAGE: CAPA / PRODUTO ─── */
+#p-produto .hero-can{
+  position:relative;display:flex;align-items:center;justify-content:flex-end;
+}
+#p-produto .hero-can img{
+  width:clamp(140px,18vw,220px);
+  filter:drop-shadow(0 20px 40px rgba(0,0,0,0.4));
+  animation:float 5s ease-in-out infinite;
+}
+.hero-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px}
+.hero-tags-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+.ingr-row{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;
+}
+.ingr-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r2);padding:20px;
+  border-top:3px solid var(--teal);
+  box-shadow:var(--sh);
+}
+.ingr-card .ic-name{
+  font-family:var(--syne);font-size:14px;font-weight:700;
+  color:var(--ink);margin-bottom:4px;
+}
+.ingr-card .ic-benefit{font-size:13px;color:var(--teal);font-weight:500;margin-bottom:6px}
+.ingr-card .ic-detail{font-size:12px;color:var(--ink3);line-height:1.5}
+
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.comp-item{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:16px;
+}
+.comp-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--teal-l);display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;
+}
+.comp-icon svg{width:16px;height:16px;stroke:var(--teal);fill:none;stroke-width:2}
+
+/* vs table highlight */
+.vs-iardy{color:var(--teal)!important;font-weight:600!important}
+.vs-neg{color:var(--ink3)!important}
+
+/* ─── PAGE: MERCADO ─── */
+.persona-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.persona-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r2);padding:24px;box-shadow:var(--sh);
+  border-top:3px solid transparent;transition:all .25s;
+}
+.persona-card:nth-child(1){border-top-color:var(--teal)}
+.persona-card:nth-child(2){border-top-color:var(--gold)}
+.persona-card:nth-child(3){border-top-color:#6366f1}
+.persona-card:nth-child(4){border-top-color:#ec4899}
+.persona-card:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+.pc-num{
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;
+  color:var(--ink3);text-transform:uppercase;margin-bottom:8px;
+}
+.pc-title{font-family:var(--syne);font-size:17px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.pc-meta{font-size:12px;color:var(--ink3);margin-bottom:12px}
+.pc-body{font-size:13px;color:var(--ink2);line-height:1.6}
+
+.obj-accordion{}
+.obj-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);margin-bottom:8px;overflow:hidden;
+}
+.obj-q{
+  width:100%;text-align:left;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;cursor:pointer;background:none;border:none;
+  font-family:var(--body);font-size:14px;font-weight:600;color:var(--ink);
+  transition:background .2s;
+}
+.obj-q:hover{background:var(--teal-l)}
+.obj-q .oq-arrow{
+  transition:transform .2s;
+  width:16px;height:16px;stroke:var(--ink3);fill:none;stroke-width:2;flex-shrink:0;
+}
+.obj-item.open .oq-arrow{transform:rotate(180deg)}
+.obj-item.open .obj-q{background:var(--teal-l);color:var(--teal)}
+.obj-a{
+  padding:0 20px;max-height:0;overflow:hidden;
+  transition:max-height .3s ease,padding .3s ease;
+}
+.obj-item.open .obj-a{max-height:200px;padding:0 20px 16px}
+.obj-a p{font-size:13px;color:var(--ink2);line-height:1.7;border-top:1px solid var(--border);padding-top:12px}
+
+/* ─── PAGE: ESTRUTURA ─── */
+.org-chart{display:flex;flex-direction:column;align-items:center;gap:0}
+.org-level{display:flex;justify-content:center;gap:16px;position:relative;padding:16px 0}
+.org-level::before{
+  content:'';position:absolute;
+  top:0;left:50%;transform:translateX(-50%);
+  width:1px;height:16px;background:var(--border);
+}
+.org-level:first-child::before{display:none}
+.org-node{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r2);padding:16px 20px;
+  text-align:center;box-shadow:var(--sh);
+  min-width:160px;max-width:200px;
+  transition:all .25s;
+}
+.org-node:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+.org-node.founder{
+  background:var(--ink);color:#fff;
+  min-width:280px;border-color:var(--ink);
+}
+.org-node.founder .on-title{color:#fff}
+.org-node.founder .on-sub{color:rgba(255,255,255,0.5)}
+.org-node.dir{border-top:3px solid var(--teal)}
+.org-node.op{border-top:3px solid var(--gold)}
+.org-node.ext{border-top:3px solid var(--border);background:var(--card)}
+.on-title{font-family:var(--syne);font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.on-sub{font-size:11px;color:var(--ink3)}
+.org-connector{
+  display:flex;justify-content:center;gap:16px;
+  position:relative;height:24px;
+}
+.org-connector::before{
+  content:'';position:absolute;
+  top:0;left:50%;transform:translateX(-50%);
+  width:1px;height:24px;background:var(--border);
+}
+.org-connector.branch::before{display:none}
+.org-connector.branch::after{
+  content:'';position:absolute;
+  top:12px;background:var(--border);
+  height:1px;
+}
+
+/* Phase row */
+.phase-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.phase-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r2);padding:24px;box-shadow:var(--sh);
+  position:relative;overflow:hidden;
+}
+.phase-num{
+  position:absolute;top:-10px;right:16px;
+  font-family:var(--syne);font-size:80px;font-weight:800;
+  color:rgba(0,0,0,0.03);line-height:1;
+}
+.phase-label{
+  font-family:var(--mono);font-size:9px;letter-spacing:3px;
+  color:var(--teal);text-transform:uppercase;margin-bottom:8px;
+}
+.phase-title{font-family:var(--syne);font-size:16px;font-weight:700;margin-bottom:4px}
+.phase-period{font-size:12px;color:var(--gold);margin-bottom:12px;font-weight:500}
+.phase-list{list-style:none}
+.phase-list li{
+  font-size:13px;color:var(--ink2);padding:5px 0;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:8px;
+}
+.phase-list li:last-child{border-bottom:none}
+.phase-list li::before{
+  content:'';width:4px;height:4px;border-radius:50%;
+  background:var(--teal);flex-shrink:0;margin-top:7px;
+}
+
+/* Roles table */
+.role-row{
+  display:grid;grid-template-columns:200px 200px 1fr;
+  gap:0;align-items:start;
+  border-bottom:1px solid var(--border);padding:14px 0;
+  transition:background .15s;
+}
+.role-row:first-child{
+  font-family:var(--mono);font-size:10px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--ink3);padding-bottom:8px;
+}
+.role-row:not(:first-child):hover{background:var(--teal-l);border-radius:8px;padding-left:8px}
+
+/* ─── PAGE: PROCESSOS ─── */
+.process-tabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
+.ptab{
+  padding:8px 16px;border-radius:100px;
+  font-family:var(--mono);font-size:11px;letter-spacing:1px;
+  text-transform:uppercase;cursor:pointer;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--ink3);font-weight:500;transition:all .2s;
+}
+.ptab:hover{border-color:var(--teal);color:var(--teal)}
+.ptab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.process-view{display:none}
+.process-view.active{display:block;animation:fadeIn .25s ease}
+
+.flow-step{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:16px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--r);
+  margin-bottom:8px;transition:all .2s;
+}
+.flow-step:hover{border-color:var(--teal-m);background:var(--teal-l)}
+.step-num{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--syne);font-size:13px;font-weight:700;
+  flex-shrink:0;
+}
+.step-body{}
+.step-action{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.step-detail{font-size:12px;color:var(--ink3)}
+.step-who{
+  margin-left:auto;flex-shrink:0;
+  font-family:var(--mono);font-size:10px;letter-spacing:1px;
+  background:var(--teal-l);color:var(--teal);
+  padding:3px 10px;border-radius:100px;text-transform:uppercase;
+  white-space:nowrap;
+}
+.step-when{
+  font-family:var(--mono);font-size:10px;
+  background:var(--gold-l);color:var(--gold);
+  padding:3px 10px;border-radius:100px;text-transform:uppercase;
+  white-space:nowrap;margin-left:8px;flex-shrink:0;
+}
+
+/* ─── PAGE: FINANCEIRO ─── */
+.fin-invest-item{
+  display:flex;align-items:center;gap:16px;
+  padding:16px 0;border-bottom:1px solid var(--border);
+}
+.fi-label{flex:1;font-size:14px;font-weight:500;color:var(--ink)}
+.fi-val{
+  font-family:var(--syne);font-size:16px;font-weight:700;
+  color:var(--ink);white-space:nowrap;
+}
+.fi-bar{width:120px;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.fi-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width 1s ease}
+
+.ficha-row{
+  display:grid;grid-template-columns:160px 1fr 80px;
+  gap:0;border-bottom:1px solid var(--border);
+}
+.ficha-row:last-child{border-bottom:none}
+.ficha-row td{padding:12px 8px;font-size:13px}
+.ficha-row td:first-child{font-family:var(--mono);font-size:10px;letter-spacing:1px;color:var(--teal);text-transform:uppercase}
+.ficha-row td:last-child{text-align:right;font-family:var(--syne);font-weight:700}
+.ficha-margin{background:var(--teal-l)!important}
+.ficha-margin td{color:var(--teal)!important;font-weight:700!important}
+.ficha-warn{background:var(--gold-l)!important}
+.ficha-warn td{color:var(--gold)!important}
+
+.kit-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kit-card{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:var(--r2);padding:24px;text-align:center;
+  box-shadow:var(--sh);transition:all .25s;cursor:pointer;
+}
+.kit-card:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.kit-card.best{border-color:var(--teal);background:var(--teal-l)}
+.kit-card .kc-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--ink3);text-transform:uppercase;margin-bottom:12px}
+.kit-card .kc-price{font-family:var(--syne);font-size:32px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.kit-card .kc-frete{font-size:12px;color:var(--ink3);margin-bottom:16px}
+.kit-card .kc-margin{font-family:var(--syne);font-size:28px;font-weight:800;color:var(--teal)}
+.kit-card .kc-m-label{font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--ink3);text-transform:uppercase}
+
+.viab-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.viab-item{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px 16px;
+  font-size:13px;color:var(--ink2);
+}
+.viab-icon{width:20px;height:20px;flex-shrink:0;margin-top:1px}
+.viab-ok .viab-icon{color:var(--green)}
+.viab-warn .viab-icon{color:var(--gold)}
+
+/* ─── PAGE: DISTRIBUICAO / LANCAMENTO (reuse cards) ─── */
+.channel-item{
+  display:grid;
+  grid-template-columns:48px 1fr 1fr auto;
+  align-items:center;gap:16px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:16px 20px;
+  margin-bottom:8px;transition:all .2s;
+}
+.channel-item:hover{border-color:var(--teal-m);box-shadow:var(--sh)}
+.ch-idx{
+  font-family:var(--syne);font-size:28px;font-weight:800;
+  color:rgba(0,0,0,0.06);line-height:1;
+}
+.ch-name{font-size:14px;font-weight:600;color:var(--ink)}
+.ch-desc{font-size:12px;color:var(--ink3);margin-top:2px}
+.ch-model{font-size:12px;color:var(--ink2)}
+.ch-phase{justify-self:end}
+
+.influ-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.influ-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r2);padding:20px;box-shadow:var(--sh);
+  border-left:3px solid var(--teal);transition:all .25s;
+}
+.influ-card:hover{box-shadow:var(--sh2);transform:translateX(3px)}
+.if-tier{font-family:var(--mono);font-size:9px;letter-spacing:3px;color:var(--teal);text-transform:uppercase;margin-bottom:8px}
+.if-name{font-family:var(--syne);font-size:15px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.if-examples{font-size:12px;color:var(--gold);font-weight:500;margin-bottom:6px}
+.if-goal{font-size:12px;color:var(--ink3);line-height:1.5}
+
+/* ─── MOBILE ─── */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .mob-header{display:flex}
+  .main{margin-left:0;padding-top:56px}
+  .page-hero{padding:32px 20px 40px}
+  .page-body{padding:24px 20px 48px}
+  .g2,.g3,.g4,.persona-grid,.influ-grid,.phase-row,.comp-grid,.kit-cards{grid-template-columns:1fr}
+  .ingr-row{grid-template-columns:1fr 1fr}
+  .hero-row{grid-template-columns:1fr;gap:24px}
+  .hero-can{justify-content:center}
+  .channel-item{grid-template-columns:32px 1fr auto;gap:10px}
+  .ch-model{display:none}
+  .role-row{grid-template-columns:1fr 1fr;gap:8px}
+  .flow-step{flex-wrap:wrap}
+  .step-who,.step-when{margin-left:0;margin-top:4px}
+}
+@media(max-width:480px){
+  .ingr-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-word">IARDY</div>
+    <div class="logo-sub">Plano de Negocios 2026</div>
+  </div>
+  <div class="nav-section-label">Produto</div>
+  <div class="nav-item active" data-page="p-produto"><div class="ni-dot"></div>Produto & Formulacao</div>
+  <div class="nav-section-label">Mercado</div>
+  <div class="nav-item" data-page="p-mercado"><div class="ni-dot"></div>Personas & Posicionamento</div>
+  <div class="nav-section-label">Empresa</div>
+  <div class="nav-item" data-page="p-estrutura"><div class="ni-dot"></div>Organograma & Equipe</div>
+  <div class="nav-item" data-page="p-processos"><div class="ni-dot"></div>Processos Operacionais</div>
+  <div class="nav-section-label">Comercial</div>
+  <div class="nav-item" data-page="p-distribuicao"><div class="ni-dot"></div>Distribuicao & Precos</div>
+  <div class="nav-item" data-page="p-lancamento"><div class="ni-dot"></div>Lancamento & Marketing</div>
+  <div class="nav-section-label">Financeiro</div>
+  <div class="nav-item" data-page="p-financeiro"><div class="ni-dot"></div>Plano Financeiro</div>
+  <div class="sidebar-footer">JV Gestao de Negocios<br>Marco 2026</div>
+</nav>
+
+<!-- MOBILE HEADER -->
+<header class="mob-header">
+  <div class="mob-logo">IARDY</div>
+  <button class="mob-menu" id="mobMenuBtn" aria-label="Menu">&#9776;</button>
+</header>
+<nav class="mob-nav" id="mobNav"></nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ══════════ PAGE: PRODUTO ══════════ -->
+<div class="page active" id="p-produto">
+  <div class="page-hero">
+    <div class="hero-row" style="grid-template-columns:1fr">
+      <div>
+        <div class="ph-eyebrow">Plano de Negocios · MVP 2026</div>
+        <div class="ph-title">AGUA DE<br><em>PROTEINA</em></div>
+        <div class="ph-sub">23g Whey Protein Isolado · HMB · Acido L-Malico · pH 9,55 · Lata 350ml sem refrigeracao</div>
+        <div class="hero-tags-row">
+          <span class="tag tag-teal">23g Whey Isolado</span>
+          <span class="tag tag-teal">HMB</span>
+          <span class="tag tag-teal">pH 9,55</span>
+          <span class="tag tag-gold">S/ Glutem</span>
+          <span class="tag tag-gold">S/ Lactose</span>
+          <span class="tag tag-gold">S/ Acucar</span>
+          <span class="tag tag-gold">S/ Conservantes</span>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  <div class="page-body">
+
+    <!-- Stats row -->
+    <div class="g4" style="margin-bottom:40px">
+      <div class="stat-card"><div class="stat-val">23<sup>g</sup></div><div class="stat-label">Whey Isolado / lata</div></div>
+      <div class="stat-card"><div class="stat-val">9<sup>.55</sup></div><div class="stat-label">pH Alcalino</div></div>
+      <div class="stat-card"><div class="stat-val">350<sup>ml</sup></div><div class="stat-label">Lata Slim</div></div>
+      <div class="stat-card"><div class="stat-val">0<sup>g</sup></div><div class="stat-label">Acucar Adicionado</div></div>
+    </div>
+
+    <!-- Ficha Tecnica -->
+    <div class="section-title">Ficha Tecnica</div>
+    <div class="section-sub">Especificacoes completas do produto</div>
+    <div class="t-wrap" style="margin-bottom:40px">
+      <table>
+        <thead><tr><th>Atributo</th><th>Especificacao</th></tr></thead>
+        <tbody>
+          <tr><td>Formato</td><td>Lata 350ml — nao necessita refrigeracao</td></tr>
+          <tr><td>Base</td><td>Agua mineral nao gaseificada · pH 9,55 (alcalina)</td></tr>
+          <tr><td>Proteina</td><td>Whey Protein Isolado — 23g por lata (limite maximo ANVISA)</td></tr>
+          <tr><td>Diferencial 1</td><td>HMB (Beta-Hidroxi Beta-Metilbutirato) — preserva e recupera massa muscular</td></tr>
+          <tr><td>Acidulante</td><td>Acido L-Malico — sabor frutado limpo, favorece energia celular (Ciclo de Krebs)</td></tr>
+          <tr><td>Adocante</td><td>Esteviol (glicosdeos de stevia) — natural, sem impacto glicemico</td></tr>
+          <tr><td>Livre de</td><td>Gluten · Lactose · Acucares adicionados · Conservantes</td></tr>
+          <tr><td>Armazenamento</td><td>Temperatura ambiente — diferencial logistico e de PDV</td></tr>
+          <tr><td>Registro ANVISA</td><td>Em processo — teste de estabilidade obrigatorio (em andamento)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Ingredientes -->
+    <div class="section-title">Ingredientes & Beneficios</div>
+    <div class="section-sub">Composicao cientifica de cada componente</div>
+    <div class="ingr-row" style="margin-bottom:40px">
+      <div class="ingr-card">
+        <div class="ic-name">Whey Protein Isolado</div>
+        <div class="ic-benefit">Sintese proteica maxima</div>
+        <div class="ic-detail">Forma mais pura do whey. Baixissimo teor de gordura e lactose. Absorcao rapida. 23g por lata — maximo permitido pela ANVISA.</div>
+      </div>
+      <div class="ingr-card">
+        <div class="ic-name">HMB — beta-Hidroxi beta-Metilbutirato</div>
+        <div class="ic-benefit">Anti-catabolico — estudos nivel A</div>
+        <div class="ic-detail">Metabolito da leucina. Preserva massa muscular e reduz catabolismo, inclusive em deficit calorico ou periodo de descanso.</div>
+      </div>
+      <div class="ingr-card">
+        <div class="ic-name">Acido L-Malico</div>
+        <div class="ic-benefit">Reduz fadiga, melhora performance</div>
+        <div class="ic-detail">Participa do Ciclo de Krebs, aumentando producao de ATP. Proporciona sabor frutado limpo sem amargor tipico de proteinas.</div>
+      </div>
+      <div class="ingr-card">
+        <div class="ic-name">Esteviol (Glicosdeos de Stevia)</div>
+        <div class="ic-benefit">Adocante natural, zero calorias</div>
+        <div class="ic-detail">Sem impacto glicemico. Substitui sucralose e aspartame. Alinha ao publico que evita adocantes artificiais. Clean label.</div>
+      </div>
+      <div class="ingr-card">
+        <div class="ic-name">Agua Mineral pH 9,55</div>
+        <div class="ic-benefit">Hidratacao alcalina premium</div>
+        <div class="ic-detail">pH acima de 7 favorece equilibrio acido-base. Diferencial premium unico no mercado de bebidas proteicas no Brasil.</div>
+      </div>
+      <div class="ingr-card">
+        <div class="ic-name">Aroma Natural</div>
+        <div class="ic-benefit">Experiencia sensorial agradavel</div>
+        <div class="ic-detail">Sem aditivos artificiais. A ser definido com fornecedor. Reforca o posicionamento clean label e diferencial de sabor vs. concorrentes.</div>
+      </div>
+    </div>
+
+    <!-- Diferenciais vs concorrencia -->
+    <div class="section-title">IARDY vs. Concorrencia</div>
+    <div class="section-sub">Comparativo tecnico com o mercado atual</div>
+    <div class="t-wrap">
+      <table>
+        <thead><tr><th>Atributo</th><th>IARDY</th><th>Concorrentes Tipicos</th></tr></thead>
+        <tbody>
+          <tr><td>Proteina</td><td class="vs-iardy">23g Whey Isolado — maximo ANVISA</td><td class="vs-neg">10–15g em media</td></tr>
+          <tr><td>Formato</td><td class="vs-iardy">Lata 350ml — pronta para tomar</td><td class="vs-neg">Sache em po ou garrafa plastica</td></tr>
+          <tr><td>HMB</td><td class="vs-iardy">Presente — anti-catabolico</td><td class="vs-neg">Ausente na maioria</td></tr>
+          <tr><td>Adocante</td><td class="vs-iardy">Esteviol (natural)</td><td class="vs-neg">Sucralose / Aspartame</td></tr>
+          <tr><td>pH da agua</td><td class="vs-iardy">9,55 alcalino</td><td class="vs-neg">Neutro / nao informado</td></tr>
+          <tr><td>Refrigeracao</td><td class="vs-iardy">Nao necessita</td><td class="vs-neg">Muitas exigem cadeia de frio</td></tr>
+          <tr><td>Credencial tecnica</td><td class="vs-iardy">Formulado por nutrologo esportivo UFC</td><td class="vs-neg">Sem assinatura tecnica</td></tr>
+          <tr><td>Embaixador</td><td class="vs-iardy">Ex-atleta profissional, audiencia massiva</td><td class="vs-neg">Influenciadores fitness genericos</td></tr>
+          <tr><td>Conservantes</td><td class="vs-iardy">Zero conservantes</td><td class="vs-neg">Presente na maioria</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ PAGE: MERCADO ══════════ -->
+<div class="page" id="p-mercado">
+  <div class="page-hero">
+    <div class="ph-eyebrow">Publico-Alvo</div>
+    <div class="ph-title">PERSONAS &<br><em>POSICIONAMENTO</em></div>
+    <div class="ph-sub">Quatro perfis de cliente com alto potencial de conversao inicial</div>
+  </div>
+  <div class="page-body">
+
+    <div class="section-title">Perfis de Cliente</div>
+    <div class="section-sub">Baseados na audiencia dos socios e no mercado de suplementos fitness no Brasil</div>
+    <div class="persona-grid" style="margin-bottom:40px">
+      <div class="persona-card">
+        <div class="pc-num">Perfil 01</div>
+        <div class="pc-title">O Atleta Consciente</div>
+        <div class="pc-meta">22–40 anos · Classe A/B · Academia / Crossfit / Corrida / Surf</div>
+        <div class="pc-body">Pratica esporte regularmente e consome suplementos, mas esta migrando para produtos mais naturais e clean. Nao quer preparar shakes. Influenciado por atletas profissionais e medicos esportivos. Alta disposicao a pagar por conveniencia com credencial cientifica.</div>
+      </div>
+      <div class="persona-card">
+        <div class="pc-num">Perfil 02</div>
+        <div class="pc-title">O Profissional Ativo</div>
+        <div class="pc-meta">28–50 anos · Classe A/B · Rotina intensa, pouco tempo</div>
+        <div class="pc-body">Rotina intensa de trabalho. Sem tempo para preparar refeicoes proteicas. Busca praticidade sem abrir mao da qualidade nutricional. Usa delivery saudavel e academias premium. Compra por conveniencia em supermercados e apps. Ticke medio alto.</div>
+      </div>
+      <div class="persona-card">
+        <div class="pc-num">Perfil 03</div>
+        <div class="pc-title">O Fa / Seguidor</div>
+        <div class="pc-meta">18–35 anos · Fa do Beze Cast ou paciente do Dr. Leandro</div>
+        <div class="pc-body">Fa do Beze Cast (Podpah, TNT, Kings League) ou paciente / seguidor do Dr. Leandro Nardy. A conexao emocional com os socios-fundadores e o principal driver de compra inicial. Nao necessariamente atleta — quer se sentir parte do universo performance.</div>
+      </div>
+      <div class="persona-card">
+        <div class="pc-num">Perfil 04</div>
+        <div class="pc-title">O Atleta de Alta Performance</div>
+        <div class="pc-meta">Profissionais e semiprofissionais atendidos pelo Dr. Leandro</div>
+        <div class="pc-body">Atletas do UFC, surf e futebol. Alta exigencia tecnica e ceticismo — buscam credencial cientifica antes de comprar. O endosso do medico que ja os atende e decisivo. Alto poder de prova social e geracao de UGC.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Dores & Desejos -->
+    <div class="section-title" style="margin-bottom:16px">Dores, Desejos e Objec oes</div>
+    <div class="g3" style="margin-bottom:40px">
+      <div class="card">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:12px">Dores</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+          <li style="font-size:13px;color:var(--ink2);padding:8px 0;border-bottom:1px solid var(--border)">Preparar shakes demora e suboriza no trabalho</li>
+          <li style="font-size:13px;color:var(--ink2);padding:8px 0;border-bottom:1px solid var(--border)">Bater a meta diaria de proteina e dificil</li>
+          <li style="font-size:13px;color:var(--ink2);padding:8px 0;border-bottom:1px solid var(--border)">Produtos com sabor ruim e quimica excessiva</li>
+          <li style="font-size:13px;color:var(--ink2);padding:8px 0">Recuperacao muscular lenta pos-treino</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--teal);text-transform:uppercase;margin-bottom:12px">Desejos</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+          <li style="font-size:13px;color:var(--ink2);padding:8px 0;border-bottom:1px solid var(--border)">Produto gostoso que nutre de verdade</li>
+          <li style="font-size:13px;color:var(--ink2);padding:8px 0;border-bottom:1px solid var(--border)">Praticidade — abrir e tomar, sem preparo</li>
+          <li style="font-size:13px;color:var(--ink2);padding:8px 0;border-bottom:1px solid var(--border)">Credencial cientifica e clean label</li>
+          <li style="font-size:13px;color:var(--ink2);padding:8px 0">Sentir-se parte de um estilo de vida elite</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:12px">Objec oes</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+          <li style="font-size:13px;color:var(--ink2);padding:8px 0;border-bottom:1px solid var(--border)">"E caro — nao vejo diferenca"</li>
+          <li style="font-size:13px;color:var(--ink2);padding:8px 0;border-bottom:1px solid var(--border)">"Agua com proteina funciona mesmo?"</li>
+          <li style="font-size:13px;color:var(--ink2);padding:8px 0;border-bottom:1px solid var(--border)">"23g numa lata parece pouco"</li>
+          <li style="font-size:13px;color:var(--ink2);padding:8px 0">"Nao conheco a marca ainda"</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-title">Respostas as Objec oes</div>
+    <div class="section-sub">Scripts prontos para vendas e comunicacao</div>
+    <div class="obj-accordion" id="objAccordion"></div>
+
+  </div>
+</div>
+
+<!-- ══════════ PAGE: ESTRUTURA ══════════ -->
+<div class="page" id="p-estrutura">
+  <div class="page-hero">
+    <div class="ph-eyebrow">Empresa</div>
+    <div class="ph-title">ORGANOGRAMA<br><em>& EQUIPE</em></div>
+    <div class="ph-sub">Estrutura enxuta no MVP com expansao programada por fase de crescimento</div>
+  </div>
+  <div class="page-body">
+
+    <div class="section-title">Organograma — MVP</div>
+    <div class="section-sub">Modelo enxuto com terceirizacao de atividades nao-core</div>
+
+    <div style="overflow-x:auto;padding-bottom:16px;margin-bottom:40px">
+      <div style="min-width:600px">
+        <!-- Level 1: Socios -->
+        <div style="display:flex;justify-content:center;margin-bottom:0">
+          <div class="org-node founder">
+            <div class="on-title">SOCIOS-FUNDADORES</div>
+            <div class="on-sub">Dr. Leandro Nardy (50%) · Ilson Beze Cast (50%)</div>
+          </div>
+        </div>
+        <!-- connector down -->
+        <div style="display:flex;justify-content:center"><div style="width:1px;height:24px;background:var(--border)"></div></div>
+        <!-- horizontal line -->
+        <div style="display:flex;justify-content:center;position:relative;margin-bottom:0">
+          <div style="position:absolute;top:0;left:25%;right:25%;height:1px;background:var(--border)"></div>
+          <div style="display:flex;gap:120px">
+            <div style="width:1px;height:24px;background:var(--border)"></div>
+            <div style="width:1px;height:24px;background:var(--border)"></div>
+          </div>
+        </div>
+        <!-- Level 2: Diretorias -->
+        <div style="display:flex;justify-content:center;gap:120px;margin-bottom:0">
+          <div class="org-node dir">
+            <div class="on-title">Dir. Tecnica / Produto</div>
+            <div class="on-sub">Dr. Leandro Nardy</div>
+          </div>
+          <div class="org-node dir">
+            <div class="on-title">Dir. Comercial / MKT</div>
+            <div class="on-sub">Ilson Beze Cast</div>
+          </div>
+        </div>
+        <!-- connector down -->
+        <div style="display:flex;justify-content:center"><div style="width:1px;height:24px;background:var(--border)"></div></div>
+        <!-- horizontal line level 3 -->
+        <div style="display:flex;justify-content:center;position:relative">
+          <div style="position:absolute;top:0;left:20%;right:20%;height:1px;background:var(--border)"></div>
+          <div style="display:flex;gap:80px">
+            <div style="width:1px;height:24px;background:var(--border)"></div>
+            <div style="width:1px;height:24px;background:var(--border)"></div>
+          </div>
+        </div>
+        <!-- Level 3 -->
+        <div style="display:flex;justify-content:center;gap:80px;margin-bottom:0">
+          <div class="org-node op">
+            <div class="on-title">Coord. Operacional</div>
+            <div class="on-sub">Gabriela (Gerente Clinica)</div>
+          </div>
+          <div class="org-node op">
+            <div class="on-title">Analista E-commerce</div>
+            <div class="on-sub">A contratar — MVP</div>
+          </div>
+        </div>
+        <!-- connector down -->
+        <div style="display:flex;justify-content:center"><div style="width:1px;height:24px;background:var(--border)"></div></div>
+        <!-- Level 4: externos -->
+        <div style="display:flex;justify-content:center;position:relative">
+          <div style="position:absolute;top:0;left:10%;right:10%;height:1px;background:var(--border)"></div>
+          <div style="display:flex;gap:16px">
+            <div style="width:1px;height:24px;background:var(--border)"></div>
+            <div style="width:1px;height:24px;background:var(--border)"></div>
+            <div style="width:1px;height:24px;background:var(--border)"></div>
+            <div style="width:1px;height:24px;background:var(--border)"></div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+          <div class="org-node ext"><div class="on-title">JV Gestao</div><div class="on-sub">Consultoria estrategica</div></div>
+          <div class="org-node ext"><div class="on-title">Agencia MKT</div><div class="on-sub">Branding + conteudo</div></div>
+          <div class="org-node ext"><div class="on-title">Juridico / ANVISA</div><div class="on-sub">Registro + conformidade</div></div>
+          <div class="org-node ext"><div class="on-title">Fornecedor</div><div class="on-sub">Formula + producao</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Funcoes e Responsabilidades -->
+    <div class="section-title">Funcoes e Responsabilidades</div>
+    <div class="section-sub">O que cada membro da equipe faz na pratica</div>
+    <div class="t-wrap" style="margin-bottom:40px">
+      <table>
+        <thead><tr><th>Funcao</th><th>Responsavel</th><th>Principais Atribuicoes</th></tr></thead>
+        <tbody>
+          <tr><td>Dir. Tecnico / Produto</td><td>Dr. Leandro Nardy</td><td>Formulacao, validacao cientifica, ANVISA, fornecedores tecnicos, influencia medica</td></tr>
+          <tr><td>Dir. Comercial / MKT</td><td>Ilson Beze Cast</td><td>Estrategia de vendas, parcerias, influenciadores, presenca digital, networking esportivo</td></tr>
+          <tr><td>Coord. Operacional</td><td>Gabriela</td><td>Interface consultoria e fornecedores, controle de prazos, documentacao, logistica inicial</td></tr>
+          <tr><td>Analista E-commerce</td><td>A contratar — MVP</td><td>Loja propria, marketplaces, trafego pago, atendimento digital, pos-venda online</td></tr>
+          <tr><td>Consultoria Estrategica</td><td>JV Gestao de Negocios</td><td>MVP, fluxo de caixa, processos, branding, plano financeiro, acompanhamento</td></tr>
+          <tr><td>Desenvolvimento Formula</td><td>Fornecedor (a contratar)</td><td>Adequacao da formula, testes ANVISA, amostras para aprovacao</td></tr>
+          <tr><td>Marketing e Branding</td><td>Agencia (irma do Beze Cast)</td><td>Identidade visual, posicionamento, campanhas, gestao de redes sociais</td></tr>
+          <tr><td>Juridico / Regulatorio</td><td>Escritorio (a contratar)</td><td>Abertura de empresa, INPI, conformidade ANVISA, contratos societarios</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Fases de Expansao -->
+    <div class="section-title">Fases de Expansao da Equipe</div>
+    <div class="section-sub">Contratacoes programadas conforme marco de faturamento</div>
+    <div class="phase-row">
+      <div class="phase-card">
+        <div class="phase-num">1</div>
+        <div class="phase-label">Fase 1</div>
+        <div class="phase-title">MVP</div>
+        <div class="phase-period">0–6 meses</div>
+        <ul class="phase-list">
+          <li>Socios-fundadores como diretores</li>
+          <li>Gabriela como coord. operacional</li>
+          <li>Analista e-commerce contratado</li>
+          <li>JV Gestao como consultoria</li>
+          <li>Todos os demais terceirizados</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">2</div>
+        <div class="phase-label">Fase 2</div>
+        <div class="phase-title">Crescimento</div>
+        <div class="phase-period">6–18 meses</div>
+        <ul class="phase-list">
+          <li>Assistente comercial (interno)</li>
+          <li>Assistente de logistica</li>
+          <li>Gestor de trafego pago</li>
+          <li>Analista financeiro</li>
+          <li>Expansao da agencia de MKT</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">3</div>
+        <div class="phase-label">Fase 3</div>
+        <div class="phase-title">Escala</div>
+        <div class="phase-period">18+ meses</div>
+        <ul class="phase-list">
+          <li>Gerente de Operacoes</li>
+          <li>Time de vendas dedicado</li>
+          <li>Supervisao de Marketing</li>
+          <li>Coordenador de distribuicao</li>
+          <li>Customer Success</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ PAGE: PROCESSOS ══════════ -->
+<div class="page" id="p-processos">
+  <div class="page-hero">
+    <div class="ph-eyebrow">Playbook Operacional</div>
+    <div class="ph-title">PROCESSOS<br><em>OPERACIONAIS</em></div>
+    <div class="ph-sub">Manual de cada funcao da empresa — da jornada do cliente ao financeiro</div>
+  </div>
+  <div class="page-body">
+
+    <div class="process-tabs" id="processTabs">
+      <button class="ptab active" data-proc="jornada">Jornada do Cliente</button>
+      <button class="ptab" data-proc="pedidos">Pedidos & Vendas</button>
+      <button class="ptab" data-proc="logistica">Logistica & Estoque</button>
+      <button class="ptab" data-proc="ecommerce">E-commerce</button>
+      <button class="ptab" data-proc="posvenda">Pos-Venda & CRM</button>
+      <button class="ptab" data-proc="financeiro">Financeiro</button>
+      <button class="ptab" data-proc="produto">Produto & ANVISA</button>
+      <button class="ptab" data-proc="rh">Pessoas & RH</button>
+    </div>
+
+    <div id="procContent"></div>
+
+  </div>
+</div>
+
+<!-- ══════════ PAGE: DISTRIBUICAO ══════════ -->
+<div class="page" id="p-distribuicao">
+  <div class="page-hero">
+    <div class="ph-eyebrow">Go-To-Market</div>
+    <div class="ph-title">DISTRIBUICAO<br><em>& PRECOS</em></div>
+    <div class="ph-sub">Canais priorizados por fase de maturidade, com estrategia de precificacao por canal</div>
+  </div>
+  <div class="page-body">
+
+    <div class="section-title">Canais de Distribuicao</div>
+    <div class="section-sub">Sequencia de ativacao por fase — MVP, crescimento e escala</div>
+    <div style="margin-bottom:40px" id="channelList"></div>
+
+    <div class="divider"></div>
+
+    <div class="section-title">Precificacao por Canal</div>
+    <div class="section-sub">PSC ajustado para garantir margem minima de 15% em todos os canais</div>
+    <div class="t-wrap" style="margin-bottom:40px">
+      <table>
+        <thead><tr><th>Canal</th><th>PSC Sugerido</th><th>Margem Estimada</th><th>Obs.</th></tr></thead>
+        <tbody>
+          <tr><td>Loja propria (e-commerce)</td><td>R$ 29,90</td><td><span class="tag tag-green">46%</span></td><td>Canal de maior margem — prioridade no MVP</td></tr>
+          <tr><td>Joaninha (47 PDVs)</td><td>R$ 27,90</td><td><span class="tag tag-teal">Sem frete</span></td><td>Consignacao — melhor margem por ausencia de frete</td></tr>
+          <tr><td>Marketplace (ML/Amazon)</td><td>R$ 34,90</td><td><span class="tag tag-gold">~15%+</span></td><td>PSC ajustado para compensar taxa de 16% da plataforma</td></tr>
+          <tr><td>Kit 3 unidades</td><td>R$ 84,90</td><td><span class="tag tag-green">52%</span></td><td>Frete diluido — oferta principal recomendada</td></tr>
+          <tr><td>Kit 6 unidades</td><td>R$ 159,90</td><td><span class="tag tag-green">60%</span></td><td>Maxima margem — incentivar com desconto de R$ 20</td></tr>
+          <tr><td>B2B / White Label</td><td>A negociar</td><td><span class="tag tag-ink">Atacado</span></td><td>Growth, Simed, Fiber — sem frete, sem marketplace</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-title">Estrategia de Kits — A Alavanca do Frete</div>
+    <div class="section-sub">O frete de R$ 15,00 por pedido e fixo. Kits diluem esse custo e explodem a margem.</div>
+    <div class="kit-cards">
+      <div class="kit-card">
+        <div class="kc-label">1 Unidade</div>
+        <div class="kc-price">R$ 29,90</div>
+        <div class="kc-frete">Frete R$ 15 = 50% do PSC</div>
+        <div class="kc-margin">15,4%</div>
+        <div class="kc-m-label">Margem contrib.</div>
+      </div>
+      <div class="kit-card best">
+        <div class="kc-label">Kit 3 Unidades — Recomendado</div>
+        <div class="kc-price">R$ 84,90</div>
+        <div class="kc-frete">Frete R$ 15 = 17% do PSC</div>
+        <div class="kc-margin">51,7%</div>
+        <div class="kc-m-label">Margem contrib.</div>
+      </div>
+      <div class="kit-card">
+        <div class="kc-label">Kit 6 Unidades</div>
+        <div class="kc-price">R$ 159,90</div>
+        <div class="kc-frete">Frete R$ 15 = 8% do PSC</div>
+        <div class="kc-margin">60,5%</div>
+        <div class="kc-m-label">Margem contrib.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ PAGE: LANCAMENTO ══════════ -->
+<div class="page" id="p-lancamento">
+  <div class="page-hero">
+    <div class="ph-eyebrow">Estrategia de Marketing</div>
+    <div class="ph-title">LANCAMENTO<br><em>& MARKETING</em></div>
+    <div class="ph-sub">Tres fases de ativacao — da construcao de audiencia ao crescimento nacional</div>
+  </div>
+  <div class="page-body">
+
+    <div class="section-title">Fases de Lancamento</div>
+    <div class="section-sub">Sequencia estrategica para validar o produto e construir marca</div>
+    <div class="phase-row" style="margin-bottom:40px">
+      <div class="phase-card">
+        <div class="phase-num">1</div>
+        <div class="phase-label">Fase 1</div>
+        <div class="phase-title">Pre-Lancamento</div>
+        <div class="phase-period">Meses 1–3</div>
+        <ul class="phase-list">
+          <li>Aprovacao formula + ANVISA</li>
+          <li>Instagram/TikTok dos socios</li>
+          <li>Bastidores do desenvolvimento</li>
+          <li>Lista de espera (early adopters)</li>
+          <li>Meta: 5.000 seguidores engajados</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">2</div>
+        <div class="phase-label">Fase 2</div>
+        <div class="phase-title">Lancamento</div>
+        <div class="phase-period">Meses 4–6</div>
+        <ul class="phase-list">
+          <li>Ativar Joaninha 47 PDVs</li>
+          <li>E-commerce ao vivo</li>
+          <li>Ativacoes influenciadores Tier Elite</li>
+          <li>Unboxing + primeiros reviews</li>
+          <li>Meta: esgotar 1 lote + 50 avaliacoes</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-num">3</div>
+        <div class="phase-label">Fase 3</div>
+        <div class="phase-title">Escala</div>
+        <div class="phase-period">Mes 7+</div>
+        <ul class="phase-list">
+          <li>Distribuidores regionais</li>
+          <li>Amazon + Mercado Livre</li>
+          <li>Parcerias B2B / White Label</li>
+          <li>2–3 novos SKUs (sabores)</li>
+          <li>Meta: 200+ PDVs + recorrencia</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Influenciadores -->
+    <div class="section-title">Estrategia de Influenciadores</div>
+    <div class="section-sub">Quatro tiers de ativacao — de macro a nano, priorizando conversao</div>
+    <div class="influ-grid" style="margin-bottom:40px">
+      <div class="influ-card">
+        <div class="if-tier">Tier 0 — Fundadores</div>
+        <div class="if-name">Ilson Beze Cast + Dr. Leandro Nardy</div>
+        <div class="if-examples">Podpah · TNT Sports · Kings League · Consultorio</div>
+        <div class="if-goal">Audiencia combinada de milhoes. Credibilidade maxima + alcance organico. Custo zero — os proprios socios.</div>
+      </div>
+      <div class="influ-card">
+        <div class="if-tier">Tier 1 — Atletas Elite</div>
+        <div class="if-name">Atletas Profissionais</div>
+        <div class="if-examples">Manuel (UFC) · Thiago Camarao · Iangolveia (surf)</div>
+        <div class="if-goal">Prova social tecnica + nicho esportivo de alta conversao. Cache + permuta de produto.</div>
+      </div>
+      <div class="influ-card">
+        <div class="if-tier">Tier 2 — Mid-Tier Fitness</div>
+        <div class="if-name">100k–1M seguidores</div>
+        <div class="if-examples">Personal trainers · Nutricionistas · Atletas amadores</div>
+        <div class="if-goal">Volume de alcance + conversao direta. CAC mensuravel por influenciador. Recorrencia mensal.</div>
+      </div>
+      <div class="influ-card">
+        <div class="if-tier">Tier 3 — Nano / Micro</div>
+        <div class="if-name">Comunidades Locais</div>
+        <div class="if-examples">Academias parceiras · Grupos crossfit / corrida / surf</div>
+        <div class="if-goal">Alta conversao local + UGC (conteudo gerado pelo usuario). Modelo de permuta — baixo custo.</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Pilares de Conteudo -->
+    <div class="section-title">Pilares Editoriais</div>
+    <div class="section-sub">Os cinco eixos de comunicacao da marca IARDY</div>
+    <div class="g2">
+      <div class="card"><div style="font-family:var(--syne);font-size:15px;font-weight:700;margin-bottom:8px;color:var(--teal)">Ciencia & Credibilidade</div><div style="font-size:13px;color:var(--ink2);line-height:1.6">Videos do Dr. Leandro explicando ingredientes. Posts sobre HMB, pH alcalino, whey isolado. Conteudo cientifico adaptado para leigos. Gatilho: "Feito por quem entende de performance."</div></div>
+      <div class="card"><div style="font-family:var(--syne);font-size:15px;font-weight:700;margin-bottom:8px;color:var(--gold)">Atleta & Performance</div><div style="font-size:13px;color:var(--ink2);line-height:1.6">Bastidores de treino dos socios. Depoimentos de Manuel/Thiago/Iangolveia. Antes e depois de recuperacao. Gatilho: "Se e bom para quem compete, e bom para voce."</div></div>
+      <div class="card"><div style="font-family:var(--syne);font-size:15px;font-weight:700;margin-bottom:8px;color:var(--teal)">Praticidade & Rotina</div><div style="font-size:13px;color:var(--ink2);line-height:1.6">Reels de 15s: abre a lata, toma, vai embora. Comparativos shake vs. lata. Rotinas matinais. Gatilho: "Sua proteina em 5 segundos."</div></div>
+      <div class="card"><div style="font-family:var(--syne);font-size:15px;font-weight:700;margin-bottom:8px;color:var(--gold)">Produto & Experiencia</div><div style="font-size:13px;color:var(--ink2);line-height:1.6">Unboxing. Sabor e textura. Versatilidade de consumo. Conteudo de lancamento com lista de espera. Gatilho: "Tao bom que voce vai querer compartilhar."</div></div>
+      <div class="card" style="grid-column:1 / -1"><div style="font-family:var(--syne);font-size:15px;font-weight:700;margin-bottom:8px;color:var(--teal)">Lifestyle & Comunidade</div><div style="font-size:13px;color:var(--ink2);line-height:1.6">Eventos esportivos. Comunidade de usuarios. Desafio de metas proteicas. UGC de clientes. Gatilho: "Faca parte do movimento."</div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ PAGE: FINANCEIRO ══════════ -->
+<div class="page" id="p-financeiro">
+  <div class="page-hero">
+    <div class="ph-eyebrow">Plano Financeiro</div>
+    <div class="ph-title">INVESTIMENTO<br><em>& VIABILIDADE</em></div>
+    <div class="ph-sub">Investimento inicial de R$ 369.800 · Ponto de equilibrio em 12–18 meses</div>
+  </div>
+  <div class="page-body">
+
+    <div class="g2" style="align-items:start;gap:32px;margin-bottom:40px">
+      <!-- invest breakdown -->
+      <div>
+        <div class="section-title">Investimento Inicial</div>
+        <div class="section-sub">Breakdown por grupo de custo</div>
+        <div id="investList"></div>
+        <div style="margin-top:16px;background:var(--ink);color:#fff;border-radius:var(--r2);padding:20px 24px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.6)">Total</span>
+          <span style="font-family:var(--syne);font-size:28px;font-weight:800">R$ 369.800</span>
+        </div>
+      </div>
+      <!-- viabilidade -->
+      <div>
+        <div class="section-title">Teste de Viabilidade</div>
+        <div class="section-sub">Checklist do modelo de negocio</div>
+        <ul class="viab-list" id="viabList"></ul>
+        <div style="margin-top:16px;background:var(--teal-l);border:1px solid var(--teal-m);border-radius:var(--r2);padding:20px;font-size:13px;color:var(--teal);line-height:1.6">
+          <strong style="display:block;font-family:var(--syne);font-size:15px;font-weight:700;margin-bottom:6px">Conclusao</strong>
+          O negocio e VIAVEL com a estrategia de kits e PSC adequado. O ponto de equilibrio e de ~1.000 pedidos/mes, atingivel em 12–18 meses com canal Joaninha ativo e presenca digital consistente.
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Ficha tecnica de custos -->
+    <div class="section-title">Custo Unitario por Canal</div>
+    <div class="section-sub">Composicao do preco de venda — do custo fabril a margem de contribuicao</div>
+    <div class="g2" style="margin-bottom:40px">
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--teal);text-transform:uppercase;margin-bottom:12px;padding:10px 12px;background:var(--teal-l);border-radius:8px">Loja Propria — PSC R$ 29,90</div>
+        <div class="t-wrap">
+          <table>
+            <thead><tr><th>Componente</th><th>Valor (R$)</th><th>% PSC</th></tr></thead>
+            <tbody>
+              <tr><td>Preco de Venda (PSC)</td><td>29,90</td><td>100%</td></tr>
+              <tr><td>(-) Impostos (Simples ~8%)</td><td>2,39</td><td>8%</td></tr>
+              <tr><td>(-) Gateway pagamento (~3%)</td><td>0,90</td><td>3%</td></tr>
+              <tr><td>(-) Frete ao cliente</td><td>15,00</td><td>50%</td></tr>
+              <tr><td>(-) Embalagem + brinde</td><td>1,50</td><td>5%</td></tr>
+              <tr><td>(-) Custo producao</td><td>5,50</td><td>18,4%</td></tr>
+              <tr style="background:var(--teal-l)"><td style="color:var(--teal);font-weight:700">(=) Margem Contribuicao</td><td style="color:var(--teal);font-weight:700">4,61</td><td style="color:var(--teal);font-weight:700">15,4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:12px;padding:10px 12px;background:var(--gold-l);border-radius:8px">Marketplace ML — PSC R$ 34,90</div>
+        <div class="t-wrap">
+          <table>
+            <thead><tr><th>Componente</th><th>Valor (R$)</th><th>% PSC</th></tr></thead>
+            <tbody>
+              <tr><td>Preco de Venda (PSC)</td><td>34,90</td><td>100%</td></tr>
+              <tr><td>(-) Taxa marketplace (~16%)</td><td>5,58</td><td>16%</td></tr>
+              <tr><td>(-) Impostos (Simples ~8%)</td><td>2,79</td><td>8%</td></tr>
+              <tr><td>(-) Frete ao cliente</td><td>15,00</td><td>43%</td></tr>
+              <tr><td>(-) Embalagem + brinde</td><td>1,50</td><td>4,3%</td></tr>
+              <tr><td>(-) Custo producao</td><td>5,50</td><td>15,8%</td></tr>
+              <tr style="background:var(--gold-l)"><td style="color:var(--gold);font-weight:700">(=) Margem Contribuicao</td><td style="color:var(--gold);font-weight:700">4,53</td><td style="color:var(--gold);font-weight:700">13%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Plano de contas -->
+    <div class="section-title">Plano de Contas</div>
+    <div class="section-sub">Estrutura de controle financeiro para o Bling ERP</div>
+    <div class="g2" style="margin-bottom:40px">
+      <div class="t-wrap">
+        <table>
+          <thead><tr><th>Conta</th><th>Descricao</th></tr></thead>
+          <tbody>
+            <tr><td>1.1 Receita Bruta</td><td>Total faturado antes de devolucoes</td></tr>
+            <tr><td>1.1.1 E-commerce</td><td>Loja propria — canal direto</td></tr>
+            <tr><td>1.1.2 Marketplace</td><td>ML / Amazon</td></tr>
+            <tr><td>1.1.3 Consignacao</td><td>Joaninha — 47 PDVs</td></tr>
+            <tr><td>1.1.4 B2B / Atacado</td><td>Growth, Simed, Fiber</td></tr>
+            <tr><td>1.2 Devolucoes (-)</td><td>Estornos e abatimentos</td></tr>
+            <tr><td>1.3 Receita Liquida</td><td>= 1.1 menos 1.2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="t-wrap">
+        <table>
+          <thead><tr><th>Conta</th><th>Valor Estimado/mes</th></tr></thead>
+          <tbody>
+            <tr><td>3.1 Aluguel storage</td><td>R$ 1.000</td></tr>
+            <tr><td>3.2 Pro-labore socios</td><td>R$ 0 (MVP)</td></tr>
+            <tr><td>3.3 Analista E-commerce</td><td>R$ 3.000–5.000</td></tr>
+            <tr><td>3.4 Honorarios contabeis</td><td>R$ 800–1.200</td></tr>
+            <tr><td>3.5 Bling ERP</td><td>R$ 150</td></tr>
+            <tr><td>3.6 Plataforma e-commerce</td><td>R$ 200</td></tr>
+            <tr><td>3.7 CRM / E-mail mktg</td><td>R$ 300</td></tr>
+            <tr><td>3.8 Agencia de marketing</td><td>R$ 3.000–5.000</td></tr>
+            <tr><td>3.9 Trafego pago</td><td>R$ 3.000</td></tr>
+            <tr><td>3.10 Influenciadores</td><td>R$ 2.000–5.000</td></tr>
+            <tr><td>3.11 Outros (misc.)</td><td>R$ 500</td></tr>
+            <tr style="background:var(--teal-l)"><td style="color:var(--teal);font-weight:700">TOTAL FIXO MENSAL</td><td style="color:var(--teal);font-weight:700">R$ 14.000–21.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section-title">Ponto de Equilibrio</div>
+    <div class="section-sub">Volume minimo de pedidos para cobrir custos fixos mensais</div>
+    <div class="g3">
+      <div class="stat-card"><div class="stat-val">R$<sup style="font-size:14px"> </sup>20<sup>k</sup></div><div class="stat-label">Custo fixo mensal estimado</div></div>
+      <div class="stat-card"><div class="stat-val">1.000<sup> ped.</sup></div><div class="stat-label">Pedidos/mes para break-even</div></div>
+      <div class="stat-card"><div class="stat-val">12–18<sup> m</sup></div><div class="stat-label">Meses estimados para atingir PE</div></div>
+    </div>
+
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+const objData = [
+  {q:'"E caro demais"', a:'23g Whey Isolado + HMB + agua alcalina pH 9,55 numa lata. Compare com comprar os tres separado. O custo-beneficio e superior — e voce nao prepara nada.'},
+  {q:'"Agua com proteina funciona mesmo?"', a:'Formulado pelo Dr. Leandro Nardy — nutrologo esportivo que atende atletas do UFC. O HMB tem estudos nivel A em preservacao muscular. Os ingredientes tem respaldo cientifico robusto.'},
+  {q:'"23g parece pouco"', a:'E o limite maximo permitido pela ANVISA para bebida proteica no Brasil. O mais concentrado legalmente no mercado — em 350ml, sem precisar misturar nada.'},
+  {q:'"Nao conheco a marca"', a:'Criada pelo Dr. Leandro Nardy e Beze Cast — ex-jogador do Palmeiras, Internacional e Selecao Brasileira. Um medico e um atleta que vivem o que vendem. Essa e a diferenca.'},
+  {q:'"Prefiro meu shake habitual"', a:'Shake precisa de preparo, shaker, agua, medir a dose. IARDY: abre e toma. Para pos-treino imediato, viagem ou dia corrido, a praticidade muda tudo.'},
+  {q:'"O sabor de proteina e ruim"', a:'Acido L-Malico proporciona sabor frutado limpo sem o gosto quimico tipico. Sem sucralose, sem aspartame. Esteviol natural. Formulado para ser bom.'},
+];
+
+const procData = {
+  jornada:[
+    {n:'1',a:'Descoberta da marca',d:'Instagram/TikTok dos socios, eventos esportivos, boca a boca, PDV Joaninha',q:'Agencia MKT + Ilson/Dr. Leandro',w:'Continuo'},
+    {n:'2',a:'Consideracao',d:'Site/loja, marketplace, redes sociais — conteudo educativo, prova social, depoimentos de atletas',q:'Analista E-commerce',w:'Continuo'},
+    {n:'3',a:'Decisao / Compra',d:'Loja propria, ML, Amazon, Joaninha — processo de compra simples, kit como oferta principal',q:'Analista E-commerce',w:'Checkout'},
+    {n:'4',a:'Fulfillment',d:'Separacao, embalagem com brinde, NF-e, envio rastreado via Melhor Envio',q:'Gabriela + Analista',w:'Ate D+1 util'},
+    {n:'5',a:'Pos-Venda',d:'Confirmacao de entrega, pesquisa NPS, abertura de chamado se necessario',q:'Analista E-commerce',w:'D+2 pos entrega'},
+    {n:'6',a:'Retencao & Fidelizacao',d:'E-mail de recompra, CRM, clube de assinatura futuro, NPS periodico',q:'CRM automatico',w:'D+30'},
+    {n:'7',a:'Promotor da Marca',d:'Incentivar avaliacoes, repost de clientes, programa de indicacao',q:'Agencia MKT',w:'Continuo'},
+  ],
+  pedidos:[
+    {n:'1',a:'Pedido entra pelo canal',d:'Loja propria, ML, Amazon — Bling ERP recebe automaticamente',q:'Automatico',w:'Imediato'},
+    {n:'2',a:'Verificar pagamento confirmado',d:'Bling emite alerta — conferir status do pagamento antes de acionar separacao',q:'Analista E-commerce',w:'Ate 2h'},
+    {n:'3',a:'Separacao e conferencia',d:'Produto no storage — conferir lote, validade, quantidade e integridade da embalagem',q:'Gabriela',w:'Mesmo dia util'},
+    {n:'4',a:'Emissao de Nota Fiscal (NF-e)',d:'Via Bling ERP com certificado digital e-CNPJ A1 — obrigatorio antes do envio',q:'Analista E-commerce',w:'Antes do envio'},
+    {n:'5',a:'Gerar etiqueta — Melhor Envio',d:'Cotacao automatica de frete por CEP. Escolher transportadora por custo/prazo',q:'Analista E-commerce',w:'Apos NF emitida'},
+    {n:'6',a:'Embalar + fixar etiqueta',d:'Caixa + fita + protecao + brinde. Registrar codigo de rastreio no Bling',q:'Gabriela',w:'Mesmo dia'},
+    {n:'7',a:'Despacho ou coleta',d:'Entregar na transportadora ou aguardar coleta agendada',q:'Gabriela',w:'D+1 util'},
+    {n:'8',a:'Enviar rastreio ao cliente',d:'Bling / loja disparam e-mail automatico com codigo de rastreio',q:'Automatico',w:'Apos despacho'},
+    {n:'9',a:'Monitorar entrega',d:'Acompanhar status do rastreio. Acionar pos-venda se houver atraso ou problema',q:'Analista E-commerce',w:'Ate D+10'},
+  ],
+  logistica:[
+    {n:'1',a:'Entrada de mercadoria',d:'Cada lote recebido do fornecedor e lancado no Bling (produto, qtd, lote, validade, custo)',q:'Gabriela',w:'Dia do recebimento'},
+    {n:'2',a:'Organizacao PEPS',d:'Produtos organizados por lote e data no storage — Primeiro que Entra, Primeiro que Sai',q:'Gabriela',w:'Continuo'},
+    {n:'3',a:'Contagem semanal de estoque',d:'Conferencia fisica vs. Bling todo inicio de semana. Registrar divergencias.',q:'Gabriela',w:'Segunda-feira'},
+    {n:'4',a:'Estoque minimo — alerta no Bling',d:'Configurar nivel de alerta para acionar pedido ao fornecedor antes de rupturas',q:'Analista E-commerce',w:'Configurar 1x'},
+    {n:'5',a:'Avaria / Vencimento',d:'Produto danificado ou vencendo: segregar, registrar como perda no Bling, nao vender',q:'Gabriela',w:'Continuo'},
+    {n:'6',a:'Gestao de devolucoes',d:'Produto retornado: conferir avaria. Reintegrar ao estoque se ok. NF de devolucao.',q:'Analista E-commerce',w:'Ate 5 dias uteis'},
+  ],
+  ecommerce:[
+    {n:'1',a:'Rotina diaria — manha',d:'Abrir Bling. Verificar novos pedidos. Confirmar pagamentos. Acionar separacao.',q:'Analista E-commerce',w:'Diario'},
+    {n:'2',a:'Responder mensagens',d:'ML, Amazon, WhatsApp, Instagram DM — responder em ate 2 horas no horario comercial',q:'Analista E-commerce',w:'Em 2h'},
+    {n:'3',a:'Acompanhar entregas em transito',d:'Verificar status de rastreio dos pedidos dos ultimos 10 dias. Acionar se atrasado.',q:'Analista E-commerce',w:'Diario'},
+    {n:'4',a:'Atualizar estoque nos canais',d:'Sincronizar estoque ML, Amazon, loja propria via Bling — evitar overselling',q:'Automatico / Bling',w:'Automatico'},
+    {n:'5',a:'Monitorar e responder avaliacoes',d:'Responder 100% das avaliacoes (positivas e negativas) com padrao de atendimento',q:'Analista E-commerce',w:'Semanal'},
+    {n:'6',a:'Relatorio semanal de vendas',d:'Analisar vendas por canal. Revisar campanhas de trafego pago com agencia. CPA e ROAS.',q:'Analista E-commerce',w:'Sexta-feira'},
+    {n:'7',a:'Gestao de trocas e devolucoes',d:'Avaliar motivo (defeito, arrependimento). Aprovar, emitir NF devolucao, logistica reversa',q:'Analista E-commerce',w:'Ate 5 dias uteis'},
+  ],
+  posvenda:[
+    {n:'1',a:'Confirmacao de entrega',d:'E-mail automatico disparado no dia da entrega via Bling / loja propria',q:'Automatico',w:'Dia da entrega'},
+    {n:'2',a:'Pesquisa NPS',d:'Enviar formulario de satisfacao via CRM — "Como foi sua experiencia com a IARDY?"',q:'CRM automatico',w:'D+2 pos entrega'},
+    {n:'3',a:'Tratar NPS detrator',d:'Nota abaixo de 7: contatar pessoalmente em ate 24h. Entender problema, oferecer solucao.',q:'Analista E-commerce',w:'Em 24h'},
+    {n:'4',a:'Solicitar avaliacao ao promotor',d:'Nota 9–10: automaticamente solicitar avaliacao no ML, Google, Instagram',q:'CRM automatico',w:'D+3'},
+    {n:'5',a:'Segmentar no CRM',d:'Classificar: primeira compra / recorrente / atleta / academia / influenciado',q:'Analista E-commerce',w:'Mensal'},
+    {n:'6',a:'Oferta de recompra',d:'E-mail personalizado com cupom de desconto ou lancamento de novo sabor',q:'CRM automatico',w:'D+30'},
+    {n:'7',a:'Fluxo de nutricao',d:'Enviar conteudo bimestral: receitas com proteina, dicas de performance, novidades IARDY',q:'Agencia MKT',w:'Quinzenal'},
+  ],
+  financeiro:[
+    {n:'D',a:'Registrar entradas',d:'Todas as vendas (loja, ML, Amazon, Joaninha) no Bling / planilha de fluxo de caixa',q:'Analista E-commerce',w:'Diario'},
+    {n:'D',a:'Registrar saidas',d:'Compras, frete, taxas, marketing, storage, influenciadores, etc.',q:'Gabriela',w:'Diario'},
+    {n:'S',a:'Conciliacao bancaria',d:'Extrato bancario vs. lancamentos no Bling — identificar e corrigir divergencias',q:'Gabriela / Contador',w:'Toda segunda'},
+    {n:'S',a:'Pagar fornecedores',d:'Pagar contas dentro dos vencimentos. Aprovacao dos socios para valores acima de R$ 1.000',q:'Gabriela + Socios',w:'Conforme vencimento'},
+    {n:'M',a:'Fechar DRE simplificado',d:'Receita bruta, CMV, margem bruta, despesas, lucro liquido — apresentar para socios',q:'Gabriela + JV Gestao',w:'Dia 5 do mes'},
+    {n:'M',a:'Analisar fluxo de caixa',d:'Projetado vs. realizado. Revisar projecoes do proximo mes. Reuniao mensal.',q:'Socios + JV Gestao',w:'Reuniao mensal'},
+    {n:'M',a:'Enviar ao contador',d:'NFs emitidas/recebidas, extrato bancario, comprovantes — para guias de impostos',q:'Gabriela',w:'Ate dia 5 do mes'},
+  ],
+  produto:[
+    {n:'1',a:'Envio da formula para JV Gestao',d:'Dr. Leandro envia composicao completa da formula para iniciar adequacao com ANVISA',q:'Dr. Leandro Nardy',w:'Imediato'},
+    {n:'2',a:'Busca de fornecedores',d:'JV Gestao contata fornecedores tecnicos. Cotacoes de producao e adequacao',q:'JV Gestao',w:'Semanas 1–2'},
+    {n:'3',a:'Substituicao adocantes',d:'Trocar sucralose/aspartame por esteviol — descaracterizar patente. Ajuste de formula.',q:'Fornecedor tecnico',w:'Semanas 2–4'},
+    {n:'4',a:'Adequacao ANVISA',d:'Ajustar formula para max. 23g proteina. Verificar categorias regulatorias aplicaveis.',q:'Fornecedor + Dr. Leandro',w:'Semanas 1–6'},
+    {n:'5',a:'Producao de amostras',d:'Lote piloto (~200 un.) para aprovacao de sabor, textura e aparencia pelos socios',q:'Fornecedor',w:'Semanas 6–8'},
+    {n:'6',a:'Teste de estabilidade ANVISA',d:'Laboratorio acreditado. Obrigatorio. Custo: R$ 120.000. Bloqueia registro ate conclusao.',q:'Fornecedor + Juridico',w:'Meses 2–3'},
+    {n:'7',a:'Registro/notificacao ANVISA',d:'Protocolar pedido de registro do produto na categoria correta. Honorarios + taxas: ~R$ 3.000.',q:'Juridico / Regulatory',w:'Pos-formula aprovada'},
+    {n:'8',a:'Aprovacao final do rotulo',d:'Informacao nutricional, alegacoes, avisos obrigatorios. Revisao tecnica + juridica + agencia.',q:'Dr. Leandro + Juridico',w:'Pos-registro'},
+  ],
+  rh:[
+    {n:'1',a:'Identificar necessidade de contratacao',d:'Ambos os socios aprovam antes de abrir qualquer vaga — alinhamento previo obrigatorio',q:'Socios',w:'Conforme demanda'},
+    {n:'2',a:'Definir perfil e descricao do cargo',d:'Funcao, atribuicoes, regime (CLT ou PJ), faixa salarial, KPIs dos primeiros 90 dias',q:'Socios + JV Gestao',w:'Antes de divulgar'},
+    {n:'3',a:'Divulgar a vaga',d:'LinkedIn, indicacoes da rede dos socios (prioridade), plataformas de recrutamento',q:'Gabriela + Socios',w:'D+0'},
+    {n:'4',a:'Triagem de curriculos',d:'Pre-selecao com foco em alinhamento cultural e experiencia em alimentos/fitness',q:'Gabriela',w:'D+5'},
+    {n:'5',a:'Entrevistas em dois estagios',d:'1a entrevista com Gabriela (fit cultural). 2a entrevista com socio responsavel pela area.',q:'Gabriela + Socio',w:'D+10'},
+    {n:'6',a:'Proposta e aprovacao final',d:'Ambos os socios aprovam a contratacao. Proposta formal enviada antes de qualquer inicio.',q:'Socios',w:'D+15'},
+    {n:'7',a:'Onboarding — Semana 1',d:'Historia + valores + leitura do Playbook + acessos (Bling, e-mail PJ, CRM, canais). Acompanhar um pedido do inicio ao fim.',q:'Gabriela + Socio',w:'Semana 1'},
+    {n:'8',a:'Avaliacao de desempenho',d:'Ciclo trimestral: autoavaliacao + feedback do lider. KPIs definidos na contratacao.',q:'Socios',w:'A cada 3 meses'},
+  ],
+};
+
+const channelData = [
+  {n:'01',name:'Joaninha (47 PDVs)',desc:'Canal fisico confirmado. Sem custo de frete. Validacao de mercado.',model:'Consignacao',phase:'MVP'},
+  {n:'02',name:'E-Commerce Proprio',desc:'Maior margem. Analista e-commerce responsavel. Loja IARDY direta.',model:'Venda direta',phase:'MVP'},
+  {n:'03',name:'Social Commerce',desc:'Compra via stories e link bio dos socios. Audiencia de milhoes.',model:'Link in bio',phase:'MVP'},
+  {n:'04',name:'Mercado Livre / Amazon',desc:'Visibilidade nacional. Taxa ~16%. Requer estoque minimo.',model:'Marketplace',phase:'Crescimento'},
+  {n:'05',name:'Distribuidores Regionais',desc:'Expansao geografica sem logistica propria.',model:'B2B',phase:'Crescimento'},
+  {n:'06',name:'Redes de Suplementos',desc:'Integralmédica, Havan Fitness, Netshoes.',model:'B2B / Consignacao',phase:'Crescimento'},
+  {n:'07',name:'White Label / Co-branding',desc:'Growth, Simed, Fiber — receita recorrente sem CAC.',model:'B2B estrategico',phase:'Escala'},
+];
+
+const investData = [
+  {label:'ANVISA + Produto + Formula',val:137500,pct:37.2},
+  {label:'Capital de Giro / Caixa Inicial',val:80000,pct:21.6},
+  {label:'Marketing + Influenciadores',val:44500,pct:12.0},
+  {label:'Pre-Operacional + Juridico + INPI',val:46000,pct:12.4},
+  {label:'1 Lote de Producao (2.000 un.)',val:33200,pct:9.0},
+  {label:'Infraestrutura + E-commerce + Sistemas',val:28600,pct:7.7},
+];
+
+const viabData = [
+  {ok:true, text:'Margem >= 15% por unidade (PSC R$ 29,90 loja propria)'},
+  {ok:true, text:'Margem >= 13% no marketplace (PSC R$ 34,90 no ML)'},
+  {ok:true, text:'Canal Joaninha confirmado — 47 PDVs sem frete'},
+  {ok:true, text:'Caixa R$ 80k sustenta ~4 meses antes do break-even'},
+  {ok:true, text:'Kit 3 unidades atinge 51,7% de margem de contribuicao'},
+  {ok:false, text:'ANVISA em processo — bloqueia lancamento ate aprovacao'},
+  {ok:false, text:'Custo fabril R$ 5,50 a confirmar com fornecedor real'},
+  {ok:false, text:'Payback estimado em 24–36 meses — exige escala e disciplina'},
+];
+
+// ── BUILD ─────────────────────────────────────────────────────────────────────
+
+// Objections
+const acc = document.getElementById('objAccordion');
+objData.forEach(obj => {
+  const item = document.createElement('div');
+  item.className = 'obj-item';
+  item.innerHTML = `
+    <button class="obj-q">
+      <span>${obj.q}</span>
+      <svg class="oq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="obj-a"><p>${obj.a}</p></div>`;
+  item.querySelector('.obj-q').addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.obj-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+  acc.appendChild(item);
+});
+
+// Channels
+const chList = document.getElementById('channelList');
+channelData.forEach(ch => {
+  const phaseClass = ch.phase === 'MVP' ? 'tag-teal' : ch.phase === 'Crescimento' ? 'tag-gold' : 'tag-ink';
+  chList.innerHTML += `
+    <div class="channel-item">
+      <div class="ch-idx">${ch.n}</div>
+      <div><div class="ch-name">${ch.name}</div><div class="ch-desc">${ch.desc}</div></div>
+      <div class="ch-model">${ch.model}</div>
+      <div class="ch-phase"><span class="tag ${phaseClass}">${ch.phase}</span></div>
+    </div>`;
+});
+
+// Invest bars
+const invList = document.getElementById('investList');
+investData.forEach(it => {
+  invList.innerHTML += `
+    <div class="fin-invest-item">
+      <div class="fi-label">${it.label}</div>
+      <div class="fi-bar"><div class="fi-fill" style="width:0" data-w="${it.pct}%"></div></div>
+      <div class="fi-val">R$ ${it.val.toLocaleString('pt-BR')}</div>
+    </div>`;
+});
+
+// Viab list
+const viabEl = document.getElementById('viabList');
+viabData.forEach(v => {
+  const cls = v.ok ? 'viab-ok' : 'viab-warn';
+  const icon = v.ok
+    ? `<svg class="viab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`
+    : `<svg class="viab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`;
+  viabEl.innerHTML += `<li class="viab-item ${cls}">${icon}${v.text}</li>`;
+});
+
+// ── PROCESSES ─────────────────────────────────────────────────────────────────
+function renderProc(key) {
+  const steps = procData[key];
+  const titles = {
+    jornada:'Jornada Completa do Cliente',
+    pedidos:'Pedidos & Faturamento (Bling + Melhor Envio)',
+    logistica:'Logistica, Estoque & Expedicao',
+    ecommerce:'Operacao Diaria do E-commerce',
+    posvenda:'Pos-Venda & CRM',
+    financeiro:'Rotina Financeira',
+    produto:'Desenvolvimento do Produto & ANVISA',
+    rh:'Gestao de Pessoas & RH'
+  };
+  let html = `<div style="margin-bottom:16px"><div class="section-title">${titles[key]}</div></div>`;
+  steps.forEach(s => {
+    html += `
+      <div class="flow-step">
+        <div class="step-num">${s.n}</div>
+        <div class="step-body" style="flex:1">
+          <div class="step-action">${s.a}</div>
+          <div class="step-detail">${s.d}</div>
+        </div>
+        <span class="step-who">${s.q}</span>
+        <span class="step-when">${s.w}</span>
+      </div>`;
+  });
+  document.getElementById('procContent').innerHTML = html;
+}
+renderProc('jornada');
+
+document.querySelectorAll('.ptab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderProc(tab.dataset.proc);
+  });
+});
+
+// ── NAV ───────────────────────────────────────────────────────────────────────
+function goTo(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  document.querySelectorAll(`[data-page="${pageId}"]`).forEach(n => n.classList.add('active'));
+  window.scrollTo(0, 0);
+  // animate bars if on financeiro
+  if (pageId === 'p-financeiro') {
+    setTimeout(() => {
+      document.querySelectorAll('.fi-fill').forEach(b => {
+        b.style.width = b.dataset.w;
+      });
+    }, 100);
+  }
+}
+
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    goTo(item.dataset.page);
+    // close mobile nav
+    document.getElementById('mobNav').classList.remove('open');
+    document.getElementById('sidebar').classList.remove('open');
+  });
+});
+
+// Mobile menu
+const mobBtn = document.getElementById('mobMenuBtn');
+const mobNav = document.getElementById('mobNav');
+const sidebar = document.getElementById('sidebar');
+
+// Clone nav items to mobile nav
+function buildMobNav() {
+  mobNav.innerHTML = '';
+  document.querySelectorAll('.sidebar .nav-section-label, .sidebar .nav-item').forEach(el => {
+    const clone = el.cloneNode(true);
+    if (clone.classList.contains('nav-item')) {
+      clone.addEventListener('click', () => {
+        goTo(clone.dataset.page);
+        mobNav.classList.remove('open');
+        sidebar.classList.remove('open');
+      });
+    }
+    mobNav.appendChild(clone);
+  });
+}
+buildMobNav();
+
+mobBtn.addEventListener('click', () => {
+  mobNav.classList.toggle('open');
+});
+
+// Initial bar animation
+setTimeout(() => {
+  document.querySelectorAll('.fi-fill').forEach(b => {
+    if (document.getElementById('p-financeiro').classList.contains('active')) {
+      b.style.width = b.dataset.w;
+    }
+  });
+}, 300);
+</script>
+</body>
+</html>
